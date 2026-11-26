@@ -21,6 +21,8 @@ for(const lang of ['en','ko'])for(const page of ctx.PRISM.pages){
   if(page==='home'){
     assert(html.includes('hero-prism.webp')&&!html.includes('id="pointcloud"'),'Home uses generated prism artwork');
     assert(html.includes('class="feature-photo professor-event"') && !html.includes('class="hero-facts"'),'Home uses a professor event photo and omits hero counters');
+    const spotlightPhoto = html.match(/class="feature-photo professor-event"><img src="([^"]+)"/)?.[1];
+    assert(spotlightPhoto && html.split(`src="${spotlightPhoto}"`).length === 2, 'The professor spotlight photo appears once on Home');
   }
   if(page==='contact')assert(!html.includes('mailto:sankalpa')&&!html.includes('mailto:thathsara'),'Contact page is professor only');
   if(page==='members'){
