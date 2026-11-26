@@ -83,5 +83,18 @@
   .prism-acronym-grid > div + div { border: 0; }
 }
 
-/* Give the principal investigator the first row of the member grid. */
-.members-grid > .member-card:nth-child(2) { grid-column-start: 1; }
+.member-group { margin-top: clamp(42px, 6vw, 76px); }
+.undergraduate-grid .member-top { height: 100%; }
+.undergraduate-grid .member-top > .member-details:only-child { padding: 24px; }
+
+@media (min-width: 651px) {
+  .undergraduate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 951px) {
+  .undergraduate-grid .member-portrait { width: 38%; min-width: 38%; }
+}
+@media (min-width: 651px) and (max-width: 950px) {
+  .undergraduate-grid .member-top { display: flex; flex-direction: column; justify-content: center; align-items: stretch; }
+  .undergraduate-grid .member-portrait img { height: 180px; }
+  .undergraduate-grid .member-top > .member-details { padding: 20px; }
+}
